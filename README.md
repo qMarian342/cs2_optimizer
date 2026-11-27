@@ -1,114 +1,114 @@
 # CS2 Optimizer
 
-Optimizator **sigur și reversibil** pentru Counter-Strike 2 și Windows. Fiecare setare modificată este salvată înainte, iar un singur buton readuce totul la starea inițială.
+A **safe, fully reversible** performance optimizer for Counter-Strike 2 and Windows. Every setting is backed up before it changes, and one button puts everything back the way it was.
 
 ---
 
-## Descriere
+## Description
 
-### Ce face
+### What it does
 
-CS2 Optimizer aplică optimizări de performanță pentru CS2 și Windows, grupate în trei moduri: **Basic**, **Full** și **Personalizat**. Fiecare are o explicație clară a ce schimbă exact.
+CS2 Optimizer applies performance tweaks for CS2 and Windows, grouped into three modes: **Basic**, **Full** and **Custom**. Each mode explains exactly what it changes.
 
-- **Verifică hardware-ul:** viteza RAM (detectează dacă XMP/EXPO e activ), nucleele CPU (P-core / E-core), placa video și Resizable BAR. Când ceva nu e configurat bine, îți arată pas cu pas cum rezolvi în siguranță.
-- **Optimizează Windows:** plan de alimentare Ultimate Performance, dezactivarea parcării nucleelor, Game Mode, HAGS, timer de 0,5 ms cât rulează CS2, prioritate ridicată pentru `cs2.exe`, setări de rețea, dezactivarea serviciilor inutile (în modul Full).
-- **Configurează CS2:** generează `autoexec.cfg`, ajustează `cs2_video.txt` (Boost Player Contrast, umbre, anti-aliasing) și setează opțiunile de lansare din Steam.
-- **Totul e reversibil:** înainte de orice modificare, valoarea originală este salvată în `C:\ProgramData\CS2Optimizer\backup.json`. Dacă o modificare eșuează, este anulată automat.
-- **Se explică singur:** fiecare setare, notificare și preset are un buton **ⓘ** care explică ce face, ce înseamnă pentru tine și ce riscuri are.
-- **Bilingv:** interfața este disponibilă în **română** și **engleză**.
+- **Checks your hardware:** RAM speed (detects whether XMP/EXPO is on), CPU cores (P-cores / E-cores), graphics card and Resizable BAR. When something isn't set up well, it shows you step by step how to fix it safely.
+- **Optimizes Windows:** Ultimate Performance power plan, no CPU core parking, Game Mode, HAGS, a 0.5 ms timer while CS2 runs, high priority for `cs2.exe`, network tweaks, and turning off unneeded services (in Full mode).
+- **Configures CS2:** generates `autoexec.cfg`, adjusts `cs2_video.txt` (Boost Player Contrast, shadows, anti-aliasing) and sets the Steam launch options.
+- **Everything is reversible:** before any change, the original value is saved to `C:\ProgramData\CS2Optimizer\backup.json`. If a change fails, it is rolled back automatically.
+- **Explains itself:** every setting, notification and preset has an **ⓘ** button that explains what it does, what it means for you and what the risks are.
+- **Bilingual:** the interface is available in **English** and **Romanian**.
 
-### Tehnologii
+### Tech stack
 
-| Componentă | Tehnologie |
+| Component | Technology |
 |---|---|
-| Aplicație desktop | **Tauri v2** |
-| Logică / backend | **Rust**, organizat pe Clean Architecture (domain → application → infrastructure → presentation) |
-| Interfață | **TypeScript** + **Vite**, temă dark |
-| Acces Windows | `winreg` (registru), `windows` crate (Win32 API), PowerShell / WMI, `powercfg` |
-| Build automat | **GitHub Actions** (compilează exe-ul și installerul pe Windows) |
+| Desktop app | **Tauri v2** |
+| Logic / backend | **Rust**, organized with Clean Architecture (domain → application → infrastructure → presentation) |
+| Interface | **TypeScript** + **Vite**, dark theme |
+| Windows access | `winreg` (registry), `windows` crate (Win32 API), PowerShell / WMI, `powercfg` |
+| Automated builds | **GitHub Actions** (builds the exe and installer on Windows) |
 
 ---
 
 ## Setup
 
-> Funcționează pe **Windows 10 / 11, 64-bit**.
+> Runs on **Windows 10 / 11, 64-bit**.
 
-### Varianta 1 — Doar rulezi aplicația
+### Option 1 — Just run the app
 
-1. Descarcă de la **Releases** fie `CS2-Optimizer-portable.exe`, fie installerul `CS2 Optimizer_x.x.x_x64-setup.exe`.
-2. Pornește-l și apasă **Da** la fereastra de Administrator (UAC). Aplicația are nevoie de drepturi de admin ca să modifice setările Windows.
-3. Dacă apare „Windows protected your PC”, apasă **More info → Run anyway**. Mesajul apare pentru că exe-ul nu este semnat digital.
+1. Download either `CS2-Optimizer-portable.exe` or the installer `CS2 Optimizer_x.x.x_x64-setup.exe` from **Releases**.
+2. Start it and click **Yes** on the Administrator (UAC) prompt. The app needs admin rights to change Windows settings.
+3. If you see "Windows protected your PC", click **More info → Run anyway**. The message appears because the exe isn't digitally signed.
 
-### Varianta 2 — Compilezi singur din cod
+### Option 2 — Build it yourself
 
-Deschide **PowerShell** în folderul proiectului:
+Open **PowerShell** in the project folder:
 
 ```powershell
-# 1. Prima dată: instalează uneltele necesare (Visual Studio Build Tools, Rust, Node.js, WebView2)
+# 1. First time only: install the build tools (Visual Studio Build Tools, Rust, Node.js, WebView2)
 Set-ExecutionPolicy -Scope Process Bypass
 .\build.ps1 -InstallPrereqs
-# închide terminalul și deschide unul nou
+# close the terminal and open a new one
 
-# 2. Compilează
+# 2. Build
 .\build.ps1
 ```
 
-Exe-urile apar în folderul **`release\`**. Primul build durează 5–10 minute, iar următoarele sub un minut.
+The exe files appear in the **`release\`** folder. The first build takes 5–10 minutes; later builds take under a minute.
 
-| Comandă | Ce face |
+| Command | What it does |
 |---|---|
-| `.\build.ps1` | Compilează exe-ul portable și installerul |
-| `.\build.ps1 -Dev` | Pornește aplicația în mod dezvoltare (rulează din terminal **ca Administrator**) |
-| `.\build.ps1 -Test` | Rulează testele |
-| `npm run dev` | Deschide doar interfața în browser, cu date de test (nu modifică nimic) |
+| `.\build.ps1` | Builds the portable exe and the installer |
+| `.\build.ps1 -Dev` | Starts the app in development mode (run the terminal **as Administrator**) |
+| `.\build.ps1 -Test` | Runs the tests |
+| `npm run dev` | Opens only the interface in a browser, with sample data (changes nothing) |
 
-### Varianta 3 — Build automat pe GitHub
+### Option 3 — Automated build on GitHub
 
-La fiecare push pe `main`, GitHub Actions compilează aplicația. Exe-urile se descarcă din tab-ul **Actions → ultimul build → Artifacts**.
+On every push to `main`, GitHub Actions builds the app. Download the exe files from the **Actions → latest run → Artifacts** tab.
 
 ---
 
-## Cum se folosește
+## How to use it
 
-**Înainte să aplici ceva, închide CS2 și ieși complet din Steam** (click dreapta pe iconița din tray → Exit). Altfel cele două își suprascriu fișierele de configurare la închidere.
+**Before applying anything, close CS2 and exit Steam completely** (right-click the tray icon → Exit). Otherwise both overwrite their config files when they close.
 
-### Bara de sus
+### Top bar
 
-| Element | Ce face |
+| Element | What it does |
 |---|---|
-| **RAM / CPU / GPU / ReBAR** | Arată starea hardware-ului. Roșu sau galben înseamnă că ceva poate fi îmbunătățit (de exemplu XMP inactiv). Butonul ⓘ explică valorile. |
-| **Rescanează** | Citește din nou hardware-ul, de exemplu după ce ai activat XMP în BIOS. |
-| **🌐 Română / English** | Schimbă limba întregii aplicații. |
+| **RAM / CPU / GPU / ReBAR** | Shows the state of your hardware. Red or yellow means something can be improved (for example, XMP is off). The ⓘ button explains the values. |
+| **Rescan** | Reads the hardware again, for example after you enable XMP in the BIOS. |
+| **🌐 Română / English** | Switches the language of the whole app. |
 
-### Cele trei moduri
+### The three modes
 
-| Buton | Ce face |
+| Button | What it does |
 |---|---|
-| **Aplică Basic** | Optimizare competitivă: alimentare, latență, rețea, configurare CS2. **Aspectul Windows rămâne neschimbat.** |
-| **Aplică Full** | Tot ce face Basic, plus efecte vizuale pe Performanță maximă (fără animații și transparență), oprirea SysMain, DiagTrack și Xbox Game Bar și presetul video „Max FPS”. |
-| **Configurează** (Personalizat) | Deschide lista tuturor modulelor. Bifezi ce vrei, alegi nucleele CPU pentru CS2, setezi `fps_max` și presetul video, apoi apeși **Aplică Personalizat**. Debifarea unui modul deja aplicat îl readuce la starea inițială. |
-| **Ce se schimbă exact →** | Arată lista completă a modificărilor pe care le face presetul respectiv. |
+| **Apply Basic** | Competitive tuning: power, latency, network and CS2 config. **The look of Windows stays unchanged.** |
+| **Apply Full** | Everything in Basic, plus Best Performance visual effects (no animations or transparency), SysMain, DiagTrack and Xbox Game Bar turned off, and the "Max FPS" video preset. |
+| **Configure** (Custom) | Opens the list of all modules. Tick what you want, choose the CPU cores for CS2, set `fps_max` and the video preset, then click **Apply Custom**. Unticking a module that's already applied restores its original state. |
+| **What exactly changes →** | Shows the full list of changes that preset makes. |
 
-### Siguranță
+### Safety
 
-| Buton | Ce face |
+| Button | What it does |
 |---|---|
-| **Restaurează setările inițiale** | Anulează **toate** modificările făcute de aplicație, de la cea mai nouă la cea mai veche, folosind backup-ul. |
-| **Deschide folderul de backup** | Deschide `C:\ProgramData\CS2Optimizer`, unde sunt backup-ul și log-urile. |
-| **ⓘ** | Pe orice notificare, setare sau preset: explică ce face și cum rezolvi problemele în siguranță. |
+| **Restore Defaults** | Undoes **every** change the app has made, newest first, using the backup. |
+| **Open backup folder** | Opens `C:\ProgramData\CS2Optimizer`, where the backup and logs are stored. |
+| **ⓘ** | On any notification, setting or preset: explains what it does and how to fix problems safely. |
 
-După aplicare apare un raport cu fiecare modul: **Aplicat**, **Deja setat**, **Omis** (cu motivul) sau **Eșuat** (anulat automat). Dacă raportul cere restart, repornește Windows.
+After applying, a report lists each module as **Applied**, **Already set**, **Skipped** (with the reason) or **Failed** (rolled back automatically). If the report asks for a restart, restart Windows.
 
-> **Lasă aplicația deschisă (minimizată e ok) cât joci** dacă ai activat timer-ul de 0,5 ms sau afinitatea CPU. Acestea funcționează doar cât aplicația rulează.
+> **Keep the app open (minimized is fine) while you play** if you enabled the 0.5 ms timer or CPU affinity. Both only work while the app is running.
 
 ---
 
-## Dezinstalare
+## Uninstalling
 
-1. Apasă **Restaurează setările inițiale**.
-2. Repornește Windows.
-3. Dezinstalează aplicația (sau șterge exe-ul portable). Opțional, șterge și folderul `C:\ProgramData\CS2Optimizer`.
+1. Click **Restore Defaults**.
+2. Restart Windows.
+3. Uninstall the app (or delete the portable exe). Optionally, delete the `C:\ProgramData\CS2Optimizer` folder too.
 
 ---
 
-*Proiectul nu este afiliat cu Valve, Microsoft, NVIDIA sau AMD. Aplicația nu citește și nu modifică memoria jocului. Schimbă doar fișierele de configurare ale CS2, opțiunile de lansare și setări standard din Windows.*
+*This project is not affiliated with Valve, Microsoft, NVIDIA or AMD. The app never reads or modifies the game's memory. It only changes CS2's config files, its launch options and standard Windows settings.*
