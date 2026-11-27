@@ -1,0 +1,21 @@
+[package]
+name = "cs2-optimizer"
+description = "Safe, reversible CS2 & Windows performance optimizer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "cs2_optimizer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+cs2opt-core = { path = "../crates/cs2opt-core" }
+tauri = { version = "2", features = [] }
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+env_logger = "0.11"

@@ -1,0 +1,38 @@
+# ── Dependențe ───────────────────────────────
+node_modules/
+
+# ── Build Rust / Tauri ───────────────────────
+target/
+src-tauri/target/
+src-tauri/gen/
+
+# ── Build frontend ───────────────────────────
+dist/
+dist-ssr/
+
+# ── Exe-uri finale (se publică la Releases, nu în repo) ──
+release/
+*.exe
+*.msi
+
+# ── Log-uri și fișiere temporare ─────────────
+*.log
+npm-debug.log*
+*.tmp
+*.cs2opt.tmp
+
+# ── Fișiere locale / secrete ─────────────────
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+
+# ── Editor / sistem ──────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

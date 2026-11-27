@@ -1,0 +1,40 @@
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+
+      - name: Core tests (compiles all Windows code paths)
+        run: cargo test -p cs2opt-core
+
+      - name: Install frontend deps
+        run: npm ci
+
+      - name: Build app + NSIS installer
+        run: npm run tauri build
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CS2-Optimizer-windows-x64
+          path: |
+            target/release/cs2-optimizer.exe
+            target/release/bundle/nsis/*.exe
+          if-no-files-found: error
